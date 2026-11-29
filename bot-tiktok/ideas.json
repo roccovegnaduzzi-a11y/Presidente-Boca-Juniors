@@ -69,5 +69,13 @@
     "requiereTema": true,
     "recorrido": "tabla",
     "cta": false
+  },
+  {
+    "id": "leyendas",
+    "nombre": "¿Y si traigo a un ídolo de otro club?",
+    "idea": "Modo Leyendas del juego: Boca juega con Riquelme, Palermo y Maradona, y en el mercado de leyendas se pueden comprar los ídolos de otros clubes. En el video se ve la ficha de Mario Kempes, ídolo de Rosario Central: contá cuánto sale y preguntate con humor si te animás a traerlo a Boca, con respeto por Central. Cerrá preguntando a qué ídolo de otro club traerían ellos.",
+    "recorrido": "leyendas",
+    "cta": true,
+    "nota": "Sin pausa desde el 29/11/2026: el mercado de leyendas (v122) ya está publicado y el recorrido se probó contra bocapresidente.com (versión 149)."
   }
 ]

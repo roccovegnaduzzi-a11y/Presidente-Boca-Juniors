@@ -65,7 +65,8 @@ if (op.formato) {
   formato = ideas.find((i) => i.id === op.formato);
   if (!formato) throw new Error(`No existe el formato "${op.formato}". Mirá ideas.json.`);
 } else if (!op.guion) {
-  const posibles = ideas.filter((i) => tema || !i.requiereTema);
+  // los formatos "pausado" (por ejemplo, los que muestran algo que todavía no está publicado) no entran en la rotación
+  const posibles = ideas.filter((i) => !i.pausado && (tema || !i.requiereTema));
   const dia = Math.floor(Date.now() / 86400000);
   formato = (tema && ideas.find((i) => i.requiereTema)) || posibles[dia % posibles.length];
 }

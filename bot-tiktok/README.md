@@ -46,7 +46,7 @@ node src/main.mjs --video mi-grabacion.mp4              # usa tu propia grabaci�
 | Opción | Qué hace |
 |---|---|
 | `--modo archivo\|borrador\|directo` | Qué hacer con el video (por defecto, `archivo`) |
-| `--formato <id>` | Formato de `ideas.json`. Si no lo pasás, rota uno por día |
+| `--formato <id>` | Formato de `ideas.json`. Si no lo pasás, rota uno por día (salvo los que tienen `"pausado": true`) |
 | `--tema <texto>` | Noticia o tema del día para reaccionar |
 | `--cta si\|no` | Si el video invita a jugar. Por defecto, lo que diga el formato |
 | `--recorrido <id>` | Qué parte del juego grabar. Por defecto, la del formato |
@@ -87,6 +87,7 @@ Están en `config.json` → `juego.recorridos`. Todos arrancan una gestión nuev
 | `partido` | El próximo partido real de Boca en vivo: la previa, los primeros 30 minutos y el final |
 | `fin-de-mandato` | La gestión adelantada fuera de cámara hasta las elecciones de diciembre de 2027: el escrutinio, el resultado y la imagen de la gestión |
 | `desafio` | El desafío de la semana: la situación de arranque, el plantel, las finanzas y el primer partido |
+| `lo-mejor` | La promo general: las cartas del plantel, la negociación, la Bombonera en 3D, un partido en vivo y la noche de las elecciones (24 s, para usar con un guion de 6 frases) |
 
 Pasos que se pueden usar:
 

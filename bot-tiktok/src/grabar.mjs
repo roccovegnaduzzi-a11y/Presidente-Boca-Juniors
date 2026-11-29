@@ -57,7 +57,7 @@ async function resolverDecisiones(pagina, max = 4) {
     // si la decisión está abierta en un cartel, se toca ahí (la copia del Resumen queda tapada por el cartel)
     let ops = pagina.locator('#modalRoot .ev59-op, #modalRoot [data-action=resolveEvent]');
     // (con el partido, la sala o las elecciones abiertas, la del Resumen queda tapada: no se toca)
-    const tapado = await pagina.locator('#vivo, #sala, #el47, #campeon, #evolucion').count();
+    const tapado = await pagina.locator('#vivo, #sala, #el47, #elec149, #campeon, #evolucion').count();
     if (!(await ops.count()) && !tapado) ops = pagina.locator('#main .ev59-op, #main [data-action=resolveEvent]');
     const textos = await ops.allTextContents();
     const i = textos.findIndex((t) => !NO_ELEGIR.test(t));
@@ -175,7 +175,26 @@ async function adelantar(pagina, paso) {
       let pj = 0;
       const listo = () => {
         if (state.institucional && state.institucional.gameOver) return 'fin de la gestión';
-        if (hasta.elecciones && document.getElementById('el47')) return 'elecciones';
+        if (hasta.elecciones && (document.getElementById('el47') || document.getElementById('elec149'))) return 'elecciones';
+        // desde la v149 la elección tiene fecha (segundo domingo de diciembre) y se vota en el Especial Elecciones: el día
+        // de la votación el juego frena; se abre el Especial y arranca el escrutinio rápido, así en el video se ven las
+        // mesas, las barras en vivo y la proclamación
+        if (hasta.elecciones && typeof hoyVota149 === 'function' && hoyVota149() && typeof abrirEspecial149 === 'function') {
+          try {
+            // los avisos que se juntaron mientras se adelantaba el año no van encima de la transmisión
+            if (typeof AV148 !== 'undefined') { AV148.cola = []; clearTimeout(AV148.t); AV148.activo = null; }
+            const avisos = document.getElementById('avisos148');
+            if (avisos) avisos.innerHTML = '';
+            abrirEspecial149();
+            if (typeof ESP149 !== 'undefined' && ESP149 && ESP149.R) {
+              clearTimeout(ESP149.t);
+              ESP149.part = ESP149.R.votantes;
+              actions.elec149Escrutinio();
+              ESP149.vel = 3;
+            }
+          } catch {}
+          return document.getElementById('elec149') ? 'elecciones' : null;
+        }
         if (hasta.libroAbierto && typeof mercadoAbierto62 === 'function' && mercadoAbierto62()) return 'libro de pases abierto';
         if (hasta.dias && state.daysPassed - dia0 >= hasta.dias) return 'días';
         if (hasta.partidos && pj >= hasta.partidos) return 'partidos';
@@ -230,8 +249,8 @@ export async function ejecutarPaso(pagina, paso, rec) {
       case 'esperar':
         await pagina.waitForTimeout(paso.ms ?? 1000);
         break;
-      case 'grabar': // lo que sigue sale en el video
-        rec.grabar();
+      case 'grabar': // lo que sigue sale en el video ("segundos": el tramo dura eso aunque los pasos tarden más)
+        rec.grabar(paso.segundos);
         break;
       case 'cortar': // lo que sigue no sale en el video
         rec.cortar();
@@ -400,17 +419,19 @@ export async function grabarJuego({ url, recorrido, segundos, carpeta, ocultarFo
   };
   const rec = {
     grabando: false,
-    grabar() {
+    grabar(segundos) {
       if (this.grabando) return;
       const t = Date.now() / 1000;
-      tramos.push({ desde: t, hasta: null });
+      tramos.push({ desde: t, hasta: null, max: segundos > 0 ? segundos : null });
       this.grabando = true;
       if (ultimo) guardar(ultimo.data, t); // si la pantalla no cambia, Chrome no manda cuadros nuevos
     },
     cortar() {
       if (!this.grabando) return;
       this.grabando = false;
-      tramos.at(-1).hasta = Date.now() / 1000;
+      const tr = tramos.at(-1);
+      tr.hasta = Date.now() / 1000;
+      if (tr.max) tr.hasta = Math.min(tr.hasta, tr.desde + tr.max);
     },
     grabado: () => tramos.reduce((s, x) => s + ((x.hasta ?? Date.now() / 1000) - x.desde), 0),
   };
@@ -454,7 +475,7 @@ export async function grabarJuego({ url, recorrido, segundos, carpeta, ocultarFo
     const tramo = tramos[c.tramo];
     const sig = cuadros[i + 1];
     const fin = sig && sig.tramo === c.tramo ? sig.t : tramo.hasta;
-    const dur = fin - Math.max(c.t, tramo.desde);
+    const dur = Math.min(fin, tramo.hasta) - Math.max(c.t, tramo.desde);
     if (dur > 0.001) lineas.push(`file '${path.basename(c.archivo)}'\nduration ${dur.toFixed(3)}`);
   });
   lineas.push(`file '${path.basename(cuadros.at(-1).archivo)}'`);

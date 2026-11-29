@@ -270,7 +270,7 @@
           },
           {
             "accion": "click",
-            "selector": "[data-action=cerrarNocheElectoral47]",
+            "selector": "[data-action=elec149Cerrar], [data-action=cerrarNocheElectoral47]",
             "opcional": true,
             "despues": 2500
           },
@@ -369,6 +369,198 @@
             "y": 900,
             "despues": 1500
           }
+        ]
+      },
+      "leyendas": {
+        "descripcion": "Modo Leyendas (v122): el plantel de leyendas de Boca, el mercado con los ídolos de cada club filtrado por Rosario Central y la ficha de Mario Kempes",
+        "pasos": [
+          { "accion": "cortar" },
+          { "accion": "empezar", "modo": "leyendas" },
+          { "accion": "grabar" },
+          { "accion": "esperar", "ms": 1500 },
+          { "accion": "pestana", "id": "plantel", "despues": 1400 },
+          { "accion": "scroll", "y": 620, "despues": 1800 },
+          { "accion": "pestana", "id": "mercado", "despues": 1600 },
+          { "accion": "hasta", "selector": "#ley122Club", "timeout": 8000 },
+          { "accion": "scroll", "y": 420, "despues": 1500 },
+          { "accion": "arriba", "despues": 600 },
+          { "accion": "js", "codigo": "(()=>{ const s = document.getElementById('ley122Club'); if(!s || ![...s.options].some(o=>o.value==='Rosario Central')) return false; s.value = 'Rosario Central'; s.dispatchEvent(new Event('change', {bubbles:true})); return true; })()", "despues": 1800 },
+          { "accion": "click", "selector": "#main .lm122-t", "despues": 3200 },
+          { "accion": "esperar", "ms": 1500 }
+        ]
+      },
+      "lo-mejor": {
+        "descripcion": "Promo de 22 segundos: las cartas del plantel, la sala de negociación, la Bombonera en 3D, un partido en vivo y la noche de las elecciones",
+        "acelerarHasta": 1,
+        "pasos": [
+          {
+            "accion": "cortar"
+          },
+          {
+            "accion": "empezar",
+            "inicio": "2027"
+          },
+          {
+            "accion": "pestana",
+            "id": "plantel",
+            "despues": 900
+          },
+          {
+            "accion": "grabar"
+          },
+          {
+            "accion": "esperar",
+            "ms": 1000
+          },
+          {
+            "accion": "scroll",
+            "y": 620,
+            "despues": 700
+          },
+          {
+            "accion": "scroll",
+            "y": 700,
+            "despues": 700
+          },
+          {
+            "accion": "cortar"
+          },
+          {
+            "accion": "adelantar",
+            "libroAbierto": true
+          },
+          {
+            "accion": "pestana",
+            "id": "mercado",
+            "despues": 1200
+          },
+          {
+            "accion": "click",
+            "selector": "#main [data-action=openNegotiation]:not([title=\"Libro de pases cerrado\"])",
+            "despues": 1400
+          },
+          {
+            "accion": "grabar"
+          },
+          {
+            "accion": "esperar",
+            "ms": 1200
+          },
+          {
+            "accion": "click",
+            "selector": "#sala [data-action=salaPropuesta], #sala [data-action=salaProponer]",
+            "opcional": true,
+            "despues": 2300
+          },
+          {
+            "accion": "cortar"
+          },
+          {
+            "accion": "js",
+            "codigo": "(cerrarSala(), true)",
+            "despues": 800
+          },
+          {
+            "accion": "pestana",
+            "id": "estadio",
+            "despues": 2500
+          },
+          {
+            "accion": "grabar"
+          },
+          {
+            "accion": "esperar",
+            "ms": 500
+          },
+          {
+            "accion": "click",
+            "texto": "Ver el proyecto terminado",
+            "opcional": true,
+            "despues": 1500
+          },
+          {
+            "accion": "cortar"
+          },
+          {
+            "accion": "irAlPartido"
+          },
+          {
+            "accion": "jugarPartido",
+            "velocidad": "max",
+            "hastaMinuto": 55
+          },
+          {
+            "accion": "grabar"
+          },
+          {
+            "accion": "jugarPartido",
+            "velocidad": "igual",
+            "segundos": 2.8
+          },
+          {
+            "accion": "cortar"
+          },
+          {
+            "accion": "jugarPartido",
+            "velocidad": "igual"
+          },
+          {
+            "accion": "adelantar",
+            "elecciones": true
+          },
+          {
+            "accion": "js",
+            "codigo": "(()=>{const s=document.createElement('style');s.textContent='#el47>*{transform:translateY(-12vh)}#elec149 .es149-escena svg{max-height:22vh}';document.head.appendChild(s);return true})()",
+            "opcional": true
+          },
+          {
+            "accion": "grabar"
+          },
+          {
+            "accion": "esperar",
+            "ms": 11000
+          }
+        ]
+      },
+      "promo-v102": {
+        "descripcion": "Promo de 26 segundos, una escena por frase (guion de 7 frases: 5 de 6 palabras, 1 de 5 y 1 de 4): la Bombonera al arrancar, las cartas del plantel, la sala de negociación, la Bombonera terminada, el final de un partido en vivo y la noche de las elecciones",
+        "acelerarHasta": 1,
+        "pasos": [
+          { "accion": "cortar" },
+          { "accion": "empezar", "inicio": "2027" },
+          { "accion": "pestana", "id": "estadio", "despues": 2500 },
+          { "accion": "grabar", "segundos": 3.51 },
+          { "accion": "esperar", "ms": 3700 },
+          { "accion": "cortar" },
+          { "accion": "pestana", "id": "plantel", "despues": 900 },
+          { "accion": "scroll", "y": 520, "despues": 600 },
+          { "accion": "grabar", "segundos": 3.51 },
+          { "accion": "scroll", "y": 620, "despues": 2600 },
+          { "accion": "cortar" },
+          { "accion": "adelantar", "libroAbierto": true },
+          { "accion": "pestana", "id": "mercado", "despues": 1200 },
+          { "accion": "click", "selector": "#main [data-action=openNegotiation]:not([title=\"Libro de pases cerrado\"])", "despues": 1400 },
+          { "accion": "grabar", "segundos": 3.51 },
+          { "accion": "esperar", "ms": 1000 },
+          { "accion": "click", "selector": "#sala [data-action=salaPropuesta], #sala [data-action=salaProponer]", "opcional": true, "despues": 2500 },
+          { "accion": "cortar" },
+          { "accion": "js", "codigo": "(cerrarSala(), true)", "despues": 800 },
+          { "accion": "pestana", "id": "estadio", "despues": 2500 },
+          { "accion": "grabar", "segundos": 3.51 },
+          { "accion": "esperar", "ms": 300 },
+          { "accion": "click", "texto": "Ver el proyecto terminado", "opcional": true, "despues": 3400 },
+          { "accion": "cortar" },
+          { "accion": "irAlPartido" },
+          { "accion": "jugarPartido", "velocidad": "max", "hastaMinuto": 80 },
+          { "accion": "grabar", "segundos": 3.07 },
+          { "accion": "jugarPartido", "velocidad": "igual", "segundos": 3.4 },
+          { "accion": "cortar" },
+          { "accion": "jugarPartido", "velocidad": "igual" },
+          { "accion": "click", "selector": "[data-action=cerrarVivo]", "opcional": true, "despues": 800 },
+          { "accion": "adelantar", "elecciones": true },
+          { "accion": "js", "codigo": "(()=>{const s=document.createElement('style');s.textContent='#el47>*{transform:translateY(-12vh)}#elec149 .es149-escena svg{max-height:22vh}';document.head.appendChild(s);return true})()", "opcional": true },
+          { "accion": "grabar" },
+          { "accion": "esperar", "ms": 9500 }
         ]
       }
     }

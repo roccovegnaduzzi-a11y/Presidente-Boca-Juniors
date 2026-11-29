@@ -98,7 +98,7 @@ export async function editarVideo({ base, desde = 0, voz, guion, musica, video, 
   }
   const filtros =
     `[0:v]setpts=PTS/${rapido.toFixed(3)},scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},setsar=1,fps=${video.fps},` +
-    (cta ? `drawbox=x=0:y=0:w=iw:h=ih:color=black@0.65:t=fill:enable='gte(t,${inicioCierre.toFixed(2)})',` : '') +
+    (cta ? `drawbox=x=0:y=0:w=iw:h=ih:color=black@0.86:t=fill:enable='gte(t,${inicioCierre.toFixed(2)})',` : '') +
     `ass=subtitulos.ass[v];` +
     `${audio}loudnorm=I=-14:TP=-1.5:LRA=11[a]`;
 
