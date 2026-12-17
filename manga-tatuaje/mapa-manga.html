@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de ubicación — manga brazo izquierdo</title>
+<style>
+  :root {
+    --papel: #f4f1ec;
+    --tinta: #1c1c1c;
+    --gris: #6b6b6b;
+    --piel: #e4dcd2;
+    --piel-borde: #b9ad9f;
+    --existente: #b23a26;   /* solo para anotar lo existente en el mapa, no es tinta */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--papel); color: var(--tinta);
+    font: 15px/1.45 "Helvetica Neue", Arial, sans-serif;
+  }
+  header { padding: 28px 32px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font: 600 26px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
+  header p { margin: 0; color: var(--gris); max-width: 820px; }
+  .barra { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .barra label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer;
+    background: #fff; border: 1px solid #d6cfc5; border-radius: 6px; padding: 6px 12px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 0 16px 40px; }
+  .lienzo { background: #fff; border: 1px solid #e0d9cf; border-radius: 10px; padding: 8px; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 980px; height: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+  .card { background: #fff; border: 1px solid #e0d9cf; border-radius: 10px; padding: 16px 18px; }
+  .card h2 { font: 600 17px Georgia, serif; margin: 0 0 8px; }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+  .ley { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+  .ley svg { width: 46px; min-width: 46px; height: 22px; }
+  .dudas li { margin: 8px 0; }
+  .dudas b { color: var(--existente); }
+  body.sin-ojo #capa-ojo { display: none; }
+  @media print { .barra { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mapa de ubicación — manga negro y gris, brazo izquierdo</h1>
+  <p>Fase 1. Brazo "desplegado" en cuatro caras, del hombro (arriba) a la muñeca (abajo), con el brazo colgando relajado y la palma mirando al muslo. Lo existente va en línea punteada; lo nuevo, como silueta. Es un esquema de zonas, no el dibujo final.</p>
+  <div class="barra">
+    <label><input type="checkbox" id="ver-ojo" checked> Mostrar ojo (opcional)</label>
+    <label><input type="checkbox" id="ver-fondo" checked> Mostrar fondo de unión</label>
+  </div>
+</header>
+
+<main>
+  <div class="lienzo">
+    <svg id="mapa" viewBox="0 0 1400 1080" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif"></svg>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Referencias del mapa</h2>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="none" stroke="#b23a26" stroke-width="2" stroke-dasharray="5 3"/></svg> Tatuaje existente: no se toca</div>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="url(#leyRayado)" stroke="#b23a26" stroke-width="2" stroke-dasharray="5 3"/><defs><pattern id="leyRayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#b23a26" stroke-width="2" opacity=".45"/></pattern></defs></svg> Palmera: se tapa</div>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="#2a2a2a" opacity=".85"/></svg> Elemento nuevo (silueta)</div>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="#2a2a2a" opacity=".35" stroke="#2a2a2a" stroke-dasharray="3 3"/></svg> Elemento nuevo opcional (ojo, capa aparte)</div>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="#cfcfcf"/><path d="M8 15c0-7 9-7 9 0 0 4-5 4-5 1M24 14c2-6 10-6 10 0" fill="none" stroke="#8a8a8a" stroke-width="1.4"/></svg> Fondo de unión: volutas + humo</div>
+      <div class="ley"><svg viewBox="0 0 46 22"><rect x="3" y="3" width="40" height="16" rx="4" fill="#e4dcd2" stroke="#b9ad9f"/></svg> Piel limpia (margen / respiro)</div>
+    </div>
+
+    <div class="card">
+      <h2>Qué va en cada cara</h2>
+      <ul>
+        <li><b>Frente:</b> cruz ornamental central en vertical sobre el bíceps, con la frase <i>[FRASE A DEFINIR]</i> en cursiva grande alrededor. Volutas y humo del pliegue del codo a la banda.</li>
+        <li><b>Externa:</b> ojo realista (opcional) en el deltoides. Debajo de la banda, la cruz fine line con margen de piel.</li>
+        <li><b>Posterior:</b> ángel del tríceps intacto, rodeado de fondo. Rosa radial centrada en la punta del codo, separada del ángel.</li>
+        <li><b>Interna:</b> humo suave en la cara interna del brazo. Debajo de la banda, la pieza densa y ancha que tapa la palmera: rosa grande, manos rezando o rosario (se elige en fase 2).</li>
+        <li><b>Banda:</b> divisor. El fondo llega a ~1 cm de cada borde y nunca la cruza.</li>
+      </ul>
+    </div>
+
+    <div class="card dudas">
+      <h2>Para confirmar antes de la fase 2</h2>
+      <ul>
+        <li><b>Brazo:</b> lo leí como el <b>izquierdo</b> (la manga japonesa en el derecho). Si es al revés, se espeja el mapa.</li>
+        <li><b>Cruz fine line:</b> en las fotos se ve entre la banda y la muñeca, sobre el borde del lado del pulgar, más hacia la cara externa. No hay una foto que la muestre de frente. ¿Está bien ahí?</li>
+        <li><b>Ángel:</b> lo ubiqué en el tríceps, de abajo del deltoides hasta unos 4 dedos arriba del codo, con la estrellita encima. ¿Llega más abajo?</li>
+        <li><b>Palmera:</b> está invertida (copa hacia la banda, tronco hacia la muñeca) y casi pegada a la línea fina. La pieza que la tapa arranca justo debajo de esa línea.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("mapa");
+const el = (tag, attrs = {}, parent = svg, text) => {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  parent.appendChild(n);
+  return n;
+};
+
+// ---- Marcas del brazo (coordenadas locales de cada vista, alto 1000) ----
+const Y = { hombro: 150, codo: 488, banda: 700, bandaFin: 722, linea: 734, muneca: 925 };
+const BANDA_MARGEN = 14;   // ~1 cm de piel limpia a cada lado de la banda
+
+// Perfil del brazo: [y, medio ancho] para cada cara
+const baseAbajo = [[560,73],[630,69],[700,61],[780,54],[860,47],[925,42],[975,47]];
+const perfiles = {
+  frente:    [[40,62],[85,96],[160,92],[260,90],[360,82],[440,72],[500,67],...baseAbajo],
+  externa:   [[40,72],[85,106],[170,98],[260,86],[360,80],[440,73],[500,70],...baseAbajo],
+  posterior: [[40,64],[85,98],[170,96],[280,92],[380,82],[455,74],[505,74],...baseAbajo],
+  interna:   [[80,52],[120,80],[200,84],[300,82],[400,76],[460,70],[500,66],...baseAbajo],
+};
+
+function contorno(perfil, cx = 150) {
+  // Catmull-Rom → Bézier, bajando por la izquierda y subiendo por la derecha
+  const izq = perfil.map(([y, w]) => [cx - w, y]);
+  const der = perfil.map(([y, w]) => [cx + w, y]).reverse();
+  const curva = pts => {
+    let d = "";
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1} ${c2} ${p2}`;
+    }
+    return d;
+  };
+  const top = izq[0], last = der[der.length - 1];
+  return `M${top}` + curva(izq) + ` L${der[0]}` + curva(der) +
+         ` Q${cx} ${top[1] - (perfil[0][1] * 0.9)} ${top}Z`;
+}
+
+// ---- Defs: patrones y filtros ----
+const defs = el("defs");
+defs.innerHTML = `
+  <pattern id="volutas" width="56" height="56" patternUnits="userSpaceOnUse">
+    <path d="M6 40c0-16 22-16 22 0 0 9-12 9-12 1M30 20c4-12 22-10 20 4-1 7-10 7-10 0M34 52c6-6 16-4 16 4"
+          fill="none" stroke="#7d7d7d" stroke-width="2" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="rayado" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#b23a26" stroke-width="2.4" opacity=".45"/>
+  </pattern>
+  <filter id="difuso" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+`;
+
+// ---- Vistas ----
+const vistas = [
+  { id: "frente",    titulo: "FRENTE",    sub: "bíceps · pliegue del codo · antebrazo (lado pulgar)" },
+  { id: "externa",   titulo: "EXTERNA",   sub: "deltoides · brazo externo · dorso del antebrazo" },
+  { id: "posterior", titulo: "POSTERIOR", sub: "tríceps · punta del codo · antebrazo (lado meñique)" },
+  { id: "interna",   titulo: "INTERNA",   sub: "brazo interno · antebrazo interno (palma)" },
+];
+const X0 = 150, PASO = 305, TOP = 70;
+
+// Líneas guía de altura, comunes a las cuatro vistas
+const guias = [
+  [Y.hombro, "fin del hombro"], [Y.codo, "codo"], [Y.banda, "banda"], [Y.muneca, "muñeca"],
+];
+for (const [y, t] of guias) {
+  el("line", { x1: 120, x2: 1390, y1: TOP + y, y2: TOP + y, stroke: "#c9c1b6", "stroke-dasharray": "2 6" });
+  el("text", { x: 112, y: TOP + y + 4, "text-anchor": "end", "font-size": 13, fill: "#8a8076" }, svg, t);
+}
+el("text", { x: 112, y: TOP + 300, "text-anchor": "end", "font-size": 12, fill: "#a2988c" }, svg, "ZONA ALTA");
+el("text", { x: 112, y: TOP + 316, "text-anchor": "end", "font-size": 12, fill: "#a2988c" }, svg, "codo, brazo");
+el("text", { x: 112, y: TOP + 332, "text-anchor": "end", "font-size": 12, fill: "#a2988c" }, svg, "y hombro");
+el("text", { x: 112, y: TOP + 820, "text-anchor": "end", "font-size": 12, fill: "#a2988c" }, svg, "ZONA BAJA");
+el("text", { x: 112, y: TOP + 836, "text-anchor": "end", "font-size": 12, fill: "#a2988c" }, svg, "muñeca");
+
+vistas.forEach((v, i) => {
+  const g = el("g", { transform: `translate(${X0 + i * PASO} ${TOP})`, id: `vista-${v.id}` });
+  const d = contorno(perfiles[v.id]);
+
+  el("text", { x: 150, y: -40, "text-anchor": "middle", "font-size": 18, "font-weight": 700, "letter-spacing": 2 }, g, v.titulo);
+  el("text", { x: 150, y: -20, "text-anchor": "middle", "font-size": 11.5, fill: "#6b6b6b" }, g, v.sub);
+
+  el("clipPath", { id: `clip-${v.id}` }, defs).appendChild(Object.assign(document.createElementNS(NS, "path"), {}))
+    .setAttribute("d", d);
+  el("path", { d, fill: "#e4dcd2", stroke: "#b9ad9f", "stroke-width": 2 }, g);
+
+  // Máscara del fondo: todo el brazo menos los márgenes de lo existente y los respiros
+  const mask = el("mask", { id: `mask-${v.id}` }, defs);
+  el("rect", { x: -20, y: -60, width: 340, height: 1100, fill: "#fff" }, mask);
+  el("rect", { x: -20, y: Y.banda - BANDA_MARGEN, width: 340, height: (Y.linea + 3 + BANDA_MARGEN) - (Y.banda - BANDA_MARGEN), fill: "#000" }, mask);
+  el("rect", { x: -20, y: Y.muneca - 8, width: 340, height: 120, fill: "#000" }, mask); // la mano queda limpia
+  v.mask = mask; v.g = g;
+
+  const fondo = el("g", { class: "fondo", "clip-path": `url(#clip-${v.id})`, mask: `url(#mask-${v.id})` }, g);
+  el("rect", { x: 0, y: 0, width: 300, height: 1000, fill: "#cfcfcf" }, fondo);
+  el("rect", { x: 0, y: 0, width: 300, height: 1000, fill: "url(#volutas)", opacity: .55 }, fondo);
+  // humo: manchas difusas más oscuras, sobre todo entre codo y banda
+  const humo = el("g", { filter: "url(#difuso)", opacity: .55 }, fondo);
+  [[90,560,46,30],[200,610,52,28],[130,660,60,20],[210,300,40,60],[80,250,34,50],[160,820,50,26],[100,880,40,18]]
+    .forEach(([cx, cy, rx, ry]) => el("ellipse", { cx, cy, rx, ry, fill: "#5e5e5e" }, humo));
+  v.fondo = fondo;
+
+  // Banda existente (rodea todo el brazo)
+  const banda = el("g", { "clip-path": `url(#clip-${v.id})` }, g);
+  el("rect", { x: 0, y: Y.banda, width: 300, height: Y.bandaFin - Y.banda, fill: "#3a3a3a" }, banda);
+  el("rect", { x: 0, y: Y.linea, width: 300, height: 3, fill: "#3a3a3a" }, banda);
+  el("rect", { x: 0, y: Y.banda - 4, width: 300, height: Y.linea + 7 - (Y.banda - 4), fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, banda);
+});
+
+const V = Object.fromEntries(vistas.map(v => [v.id, v]));
+const hueco = (v, tag, attrs) => el(tag, { ...attrs, fill: "#000" }, v.mask);
+const lbl = (g, x, y, t, o = {}) => el("text", { x, y, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, fill: "#fff", ...o }, g, t);
+const lblExist = (g, x, y, t, o = {}) => lbl(g, x, y, t, { fill: "#b23a26", stroke: "#fff", "stroke-width": 3.5, "paint-order": "stroke", ...o });
+
+// Etiqueta de la banda, una sola vez
+lblExist(V.frente.g, 150, Y.banda - 22, "BANDA + LÍNEA FINA · existente · divisor");
+
+// Respiros de piel (pequeños claros dentro del fondo)
+const respiros = {
+  frente:    [[70,490,22,14],[232,600,16,26],[92,820,20,30]],
+  externa:   [[230,300,18,34],[180,560,24,16],[220,880,16,22]],
+  posterior: [[66,560,18,28],[236,820,18,30]],
+  interna:   [[150,230,40,70],[110,420,26,40],[200,560,22,18]],
+};
+for (const [id, list] of Object.entries(respiros))
+  list.forEach(([cx, cy, rx, ry]) => hueco(V[id], "ellipse", { cx, cy, rx, ry }));
+
+// ================= FRENTE: cruz ornamental central =================
+{
+  const g = el("g", { id: "cruz-ornamental" }, V.frente.g);
+  const s = { fill: "#2a2a2a", opacity: .88 };
+  // frase en cursiva alrededor (lazos)
+  el("path", { d: "M92 150c-30 40 10 70 10 110s-34 60-12 110 22 50 4 86", fill: "none", stroke: "#2a2a2a", "stroke-width": 9, "stroke-linecap": "round", opacity: .55 }, g);
+  el("path", { d: "M208 170c26 46-14 84-6 128s30 64 10 104", fill: "none", stroke: "#2a2a2a", "stroke-width": 6, "stroke-linecap": "round", opacity: .4 }, g);
+  // cruz: brazo vertical, travesaño, remates y acanto
+  el("path", { ...s, d: "M150 118l14 18-6 6v64h46l6-7 18 15-18 15-6-7h-46v190l14 22-24 18-24-18 14-22V227h-46l-6 7-18-15 18-15 6 7h46v-64l-6-6z" }, g);
+  el("path", { ...s, opacity: .6, d: "M146 260c-30 10-40 40-26 60 6-20 18-30 26-30zM154 300c30 8 40 40 24 62-4-20-16-32-24-34zM146 360c-26 14-30 40-16 56 4-18 10-28 16-30z" }, g);
+  el("circle", { cx: 150, cy: 219, r: 15, fill: "#1a1a1a" }, g);
+  lbl(g, 150, 470, "CRUZ ORNAMENTAL CENTRAL", { fill: "#1c1c1c", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+  lbl(g, 150, 485, "acanto + [FRASE A DEFINIR] en cursiva", { fill: "#444", "font-weight": 400, "font-size": 11, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+  hueco(V.frente, "rect", { x: 56, y: 104, width: 188, height: 356, rx: 40 }); // el fondo rodea la cruz, no la pisa
+}
+lbl(V.frente.g, 150, 610, "VOLUTAS + HUMO", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+lbl(V.frente.g, 150, 625, "codo → banda", { fill: "#555", "font-weight": 400, "font-size": 11, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+
+// ================= EXTERNA: ojo opcional + cruz fine line =================
+{
+  const g = el("g", { id: "capa-ojo" }, V.externa.g);
+  el("path", { d: "M68 165c40-52 124-52 164 0-40 52-124 52-164 0z", fill: "#2a2a2a", opacity: .35, stroke: "#2a2a2a", "stroke-width": 2, "stroke-dasharray": "5 4" }, g);
+  el("circle", { cx: 150, cy: 165, r: 26, fill: "#2a2a2a", opacity: .7 }, g);
+  el("circle", { cx: 150, cy: 165, r: 10, fill: "#111" }, g);
+  lbl(g, 150, 235, "OJO REALISTA · OPCIONAL", { fill: "#1c1c1c", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+  lbl(g, 150, 250, "capa aparte (ojo de la mamá)", { fill: "#555", "font-weight": 400, "font-size": 11, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+}
+{
+  const g = el("g", { id: "cruz-fineline" }, V.externa.g);
+  const cx = 104, cy = 812;
+  el("path", { d: `M${cx} ${cy-50}v100M${cx-26} ${cy-18}h52`, stroke: "#3a3a3a", "stroke-width": 3, fill: "none" }, g);
+  el("rect", { x: cx - 38, y: cy - 62, width: 76, height: 124, rx: 14, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
+  lblExist(g, cx + 6, cy + 82, "CRUZ FINE LINE · existente");
+  lblExist(g, cx + 6, cy + 97, "(posición a confirmar)", { "font-weight": 400, "font-size": 11 });
+  hueco(V.externa, "rect", { x: cx - 54, y: cy - 78, width: 108, height: 156, rx: 26 });
+}
+
+// ================= POSTERIOR: ángel + rosa del codo =================
+{
+  const g = el("g", { id: "angel" }, V.posterior.g);
+  el("path", { d: "M150 170l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z", fill: "none", stroke: "#3a3a3a", "stroke-width": 2 }, g);
+  el("path", { d: "M150 215c-16 0-20 16-14 28-40-10-56 30-46 80 8 40 34 60 50 80h20c16-20 42-40 50-80 10-50-6-90-46-80 6-12 2-28-14-28z", fill: "none", stroke: "#3a3a3a", "stroke-width": 2 }, g);
+  el("rect", { x: 74, y: 156, width: 152, height: 262, rx: 30, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
+  lblExist(g, 150, 315, "ÁNGEL");
+  lblExist(g, 150, 331, "existente · no se toca", { "font-weight": 400, "font-size": 11 });
+  hueco(V.posterior, "rect", { x: 58, y: 140, width: 184, height: 294, rx: 40 });
+}
+{
+  const g = el("g", { id: "rosa-codo" }, V.posterior.g);
+  const cx = 150, cy = Y.codo, s = { fill: "#2a2a2a" };
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * Math.PI * 2;
+    el("ellipse", { ...s, opacity: .5, cx: cx + Math.cos(a) * 34, cy: cy + Math.sin(a) * 34, rx: 22, ry: 15, transform: `rotate(${a * 180 / Math.PI} ${cx + Math.cos(a) * 34} ${cy + Math.sin(a) * 34})` }, g);
+  }
+  el("circle", { ...s, opacity: .88, cx, cy, r: 38 }, g);
+  el("circle", { fill: "#111", cx, cy, r: 14 }, g);
+  lbl(g, cx, cy + 74, "ROSA DEL CODO · radial, de frente", { fill: "#1c1c1c", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+  hueco(V.posterior, "circle", { cx, cy, r: 64 });
+}
+lbl(V.posterior.g, 150, 640, "VOLUTAS + HUMO", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+
+// ================= INTERNA: palmera (se tapa) + pieza tapa-palmera =================
+{
+  const g = el("g", { id: "palmera", "clip-path": "url(#clip-interna)" }, V.interna.g);
+  // palmera invertida: copa cerca de la banda, tronco hacia la muñeca
+  const copa = el("g", {}, g);
+  for (let k = 0; k < 9; k++) {
+    const a = -10 + k * 22.5;
+    el("ellipse", { cx: 150, cy: 770, rx: 52, ry: 9, fill: "url(#rayado)", stroke: "#b23a26", "stroke-width": 1.5, "stroke-dasharray": "4 3", transform: `rotate(${a} 150 770) translate(40 0)` }, copa);
+  }
+  el("path", { d: "M147 772v120h6V772z", fill: "url(#rayado)", stroke: "#b23a26", "stroke-width": 1.5, "stroke-dasharray": "4 3" }, g);
+}
+{
+  const g = el("g", { id: "tapa-palmera", "clip-path": "url(#clip-interna)" }, V.interna.g);
+  el("path", { d: "M150 744c70 0 104 22 104 76s-30 92-104 94c-74-2-104-40-104-94s34-76 104-76z", fill: "#2a2a2a", opacity: .62 }, g);
+  lbl(g, 150, 812, "PIEZA TAPA-PALMERA");
+  lbl(g, 150, 828, "densa y ancha", { "font-weight": 400, "font-size": 11 });
+  lbl(g, 150, 846, "rosa · manos rezando · rosario", { "font-weight": 400, "font-size": 11 });
+  lblExist(g, 150, 950, "PALMERA (rayada) · SE TAPA", { "font-size": 12 });
+  lblExist(g, 150, 965, "sombra oscura sobre la copa", { "font-weight": 400, "font-size": 11 });
+  hueco(V.interna, "path", { d: "M150 738c76 0 110 24 110 82s-32 98-110 100c-78-2-110-42-110-100s34-82 110-82z" });
+}
+lbl(V.interna.g, 150, 340, "HUMO SUAVE", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+lbl(V.interna.g, 150, 355, "piel sensible · más respiros", { fill: "#555", "font-weight": 400, "font-size": 11, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+
+// Nota al pie
+el("text", { x: 700, y: 1068, "text-anchor": "middle", "font-size": 12, fill: "#8a8076" }, svg,
+  "Bordes de cada vista = costuras del despliegue: frente ↔ externa ↔ posterior ↔ interna ↔ frente. Escala aproximada, no a medida.");
+
+// ---- Controles ----
+document.getElementById("ver-ojo").addEventListener("change", e => document.body.classList.toggle("sin-ojo", !e.target.checked));
+document.getElementById("ver-fondo").addEventListener("change", e =>
+  document.querySelectorAll(".fondo").forEach(f => f.style.display = e.target.checked ? "" : "none"));
+</script>
+</body>
+</html>
