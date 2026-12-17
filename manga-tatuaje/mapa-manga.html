@@ -78,12 +78,12 @@
     </div>
 
     <div class="card dudas">
-      <h2>Para confirmar antes de la fase 2</h2>
+      <h2>Confirmado</h2>
       <ul>
-        <li><b>Brazo:</b> lo leí como el <b>izquierdo</b> (la manga japonesa en el derecho). Si es al revés, se espeja el mapa.</li>
-        <li><b>Cruz fine line:</b> en las fotos se ve entre la banda y la muñeca, sobre el borde del lado del pulgar, más hacia la cara externa. No hay una foto que la muestre de frente. ¿Está bien ahí?</li>
-        <li><b>Ángel:</b> lo ubiqué en el tríceps, de abajo del deltoides hasta unos 4 dedos arriba del codo, con la estrellita encima. ¿Llega más abajo?</li>
-        <li><b>Palmera:</b> está invertida (copa hacia la banda, tronco hacia la muñeca) y casi pegada a la línea fina. La pieza que la tapa arranca justo debajo de esa línea.</li>
+        <li><b>Brazo:</b> izquierdo (la manga japonesa está en el derecho).</li>
+        <li><b>Cruz fine line:</b> dorso del antebrazo, del lado del pulgar, pegada a la línea fina. La cola apunta a la banda y el travesaño a la muñeca.</li>
+        <li><b>Ángel:</b> tríceps, hasta un poco arriba del codo. La rosa del codo queda centrada en la articulación, con ~1 cm de piel libre hasta el ángel.</li>
+        <li><b>Palmera:</b> la pieza que la tapa arranca justo debajo de la línea fina.</li>
       </ul>
     </div>
   </div>
@@ -249,37 +249,37 @@ lbl(V.frente.g, 150, 625, "codo → banda", { fill: "#555", "font-weight": 400, 
 }
 {
   const g = el("g", { id: "cruz-fineline" }, V.externa.g);
-  const cx = 104, cy = 812;
-  el("path", { d: `M${cx} ${cy-50}v100M${cx-26} ${cy-18}h52`, stroke: "#3a3a3a", "stroke-width": 3, fill: "none" }, g);
-  el("rect", { x: cx - 38, y: cy - 62, width: 76, height: 124, rx: 14, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
+  const cx = 106, cy = 802;
+  el("path", { d: `M${cx} ${cy-52}l3 70-3 32-3-32zM${cx-26} ${cy+26}h52M${cx-14} ${cy+12}l28 28M${cx+14} ${cy+12}l-28 28`, stroke: "#3a3a3a", "stroke-width": 3, fill: "#3a3a3a" }, g);
+  el("rect", { x: cx - 38, y: cy - 60, width: 76, height: 124, rx: 14, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
   lblExist(g, cx + 6, cy + 82, "CRUZ FINE LINE · existente");
-  lblExist(g, cx + 6, cy + 97, "(posición a confirmar)", { "font-weight": 400, "font-size": 11 });
-  hueco(V.externa, "rect", { x: cx - 54, y: cy - 78, width: 108, height: 156, rx: 26 });
+  lblExist(g, cx + 6, cy + 97, "pegada a la línea fina", { "font-weight": 400, "font-size": 11 });
+  hueco(V.externa, "rect", { x: cx - 54, y: cy - 76, width: 108, height: 156, rx: 26 });
 }
 
 // ================= POSTERIOR: ángel + rosa del codo =================
 {
   const g = el("g", { id: "angel" }, V.posterior.g);
   el("path", { d: "M150 170l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z", fill: "none", stroke: "#3a3a3a", "stroke-width": 2 }, g);
-  el("path", { d: "M150 215c-16 0-20 16-14 28-40-10-56 30-46 80 8 40 34 60 50 80h20c16-20 42-40 50-80 10-50-6-90-46-80 6-12 2-28-14-28z", fill: "none", stroke: "#3a3a3a", "stroke-width": 2 }, g);
-  el("rect", { x: 74, y: 156, width: 152, height: 262, rx: 30, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
+  el("path", { d: "M150 215c-16 0-20 16-14 28-40-10-56 30-46 84 8 46 34 72 50 100h20c16-28 42-54 50-100 10-54-6-94-46-84 6-12 2-28-14-28z", fill: "none", stroke: "#3a3a3a", "stroke-width": 2 }, g);
+  el("rect", { x: 74, y: 156, width: 152, height: 296, rx: 30, fill: "none", stroke: "#b23a26", "stroke-width": 2, "stroke-dasharray": "6 4" }, g);
   lblExist(g, 150, 315, "ÁNGEL");
   lblExist(g, 150, 331, "existente · no se toca", { "font-weight": 400, "font-size": 11 });
-  hueco(V.posterior, "rect", { x: 58, y: 140, width: 184, height: 294, rx: 40 });
+  hueco(V.posterior, "rect", { x: 60, y: 142, width: 180, height: 324, rx: 40 });
 }
 {
   const g = el("g", { id: "rosa-codo" }, V.posterior.g);
-  const cx = 150, cy = Y.codo, s = { fill: "#2a2a2a" };
+  const cx = 150, cy = Y.codo + 24, s = { fill: "#2a2a2a" };
   for (let k = 0; k < 10; k++) {
     const a = (k / 10) * Math.PI * 2;
-    el("ellipse", { ...s, opacity: .5, cx: cx + Math.cos(a) * 34, cy: cy + Math.sin(a) * 34, rx: 22, ry: 15, transform: `rotate(${a * 180 / Math.PI} ${cx + Math.cos(a) * 34} ${cy + Math.sin(a) * 34})` }, g);
+    el("ellipse", { ...s, opacity: .5, cx: cx + Math.cos(a) * 28, cy: cy + Math.sin(a) * 28, rx: 18, ry: 13, transform: `rotate(${a * 180 / Math.PI} ${cx + Math.cos(a) * 28} ${cy + Math.sin(a) * 28})` }, g);
   }
-  el("circle", { ...s, opacity: .88, cx, cy, r: 38 }, g);
-  el("circle", { fill: "#111", cx, cy, r: 14 }, g);
-  lbl(g, cx, cy + 74, "ROSA DEL CODO · radial, de frente", { fill: "#1c1c1c", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
-  hueco(V.posterior, "circle", { cx, cy, r: 64 });
+  el("circle", { ...s, opacity: .88, cx, cy, r: 31 }, g);
+  el("circle", { fill: "#111", cx, cy, r: 11 }, g);
+  lbl(g, cx, cy + 66, "ROSA DEL CODO · radial, de frente", { fill: "#1c1c1c", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+  hueco(V.posterior, "circle", { cx, cy, r: 54 });
 }
-lbl(V.posterior.g, 150, 640, "VOLUTAS + HUMO", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
+lbl(V.posterior.g, 150, 650, "VOLUTAS + HUMO", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
 
 // ================= INTERNA: palmera (se tapa) + pieza tapa-palmera =================
 {
@@ -295,11 +295,11 @@ lbl(V.posterior.g, 150, 640, "VOLUTAS + HUMO", { fill: "#2a2a2a", stroke: "#fff"
 {
   const g = el("g", { id: "tapa-palmera", "clip-path": "url(#clip-interna)" }, V.interna.g);
   el("path", { d: "M150 744c70 0 104 22 104 76s-30 92-104 94c-74-2-104-40-104-94s34-76 104-76z", fill: "#2a2a2a", opacity: .62 }, g);
-  lbl(g, 150, 812, "PIEZA TAPA-PALMERA");
-  lbl(g, 150, 828, "densa y ancha", { "font-weight": 400, "font-size": 11 });
-  lbl(g, 150, 846, "rosa · manos rezando · rosario", { "font-weight": 400, "font-size": 11 });
-  lblExist(g, 150, 950, "PALMERA (rayada) · SE TAPA", { "font-size": 12 });
-  lblExist(g, 150, 965, "sombra oscura sobre la copa", { "font-weight": 400, "font-size": 11 });
+  lbl(V.interna.g, 150, 812, "TAPA-PALMERA", { "font-size": 12 });
+  lbl(V.interna.g, 150, 828, "densa y ancha", { "font-weight": 400, "font-size": 10.5 });
+  lbl(V.interna.g, 150, 846, "3 opciones (fase 2)", { "font-weight": 400, "font-size": 10.5 });
+  lblExist(V.interna.g, 150, 950, "PALMERA (rayada) · SE TAPA", { "font-size": 12 });
+  lblExist(V.interna.g, 150, 965, "sombra oscura sobre la copa", { "font-weight": 400, "font-size": 10.5 });
   hueco(V.interna, "path", { d: "M150 738c76 0 110 24 110 82s-32 98-110 100c-78-2-110-42-110-100s34-82 110-82z" });
 }
 lbl(V.interna.g, 150, 340, "HUMO SUAVE", { fill: "#2a2a2a", stroke: "#fff", "stroke-width": 4, "paint-order": "stroke" });
